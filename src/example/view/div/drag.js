@@ -1,6 +1,6 @@
 "use strict";
 
-import withStyle from "easy-with-style";
+import withStyle from "easy-with-style";  ///
 
 import { dragMixins, DragElement } from "../../../index"; ///
 
@@ -24,7 +24,7 @@ class DragDiv extends DragElement {
   }
 
   childElements() {
-    return ("DRAG ELEMENT");
+    return "DRAG ELEMENT";
   }
 
   static tagName = "div";

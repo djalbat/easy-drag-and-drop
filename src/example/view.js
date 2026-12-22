@@ -2,10 +2,24 @@
 
 import { Element } from "easy";
 
-import DragDiv from "./div/drag";
-import DropDiv from "./div/drop";
+import DragDiv from "./view/div/drag";
+import DropDiv from "./view/div/drop";
 
 export default class View extends Element {
+  dragCustomHandler = (event, element) => {
+    console.log("drag")
+  }
+
+  stopDragCustomHandler = (event, element, dropElement, aborted, done) => {
+    console.log(`...stop drag ${aborted}`)
+
+    done();
+  }
+
+  startDragCustomHandler = (event, element) => {
+    console.log("start drag...")
+  }
+
   childElements() {
     const references = [
       "drop-div"
@@ -14,7 +28,7 @@ export default class View extends Element {
     return ([
 
       <DropDiv/>,
-      <DragDiv onCustopmDrag={dragCustomHandler} onCustomStopDrag={stopDragCustomHandler} onCustomStartDrag={startDragCustomHandler} references={references} />
+      <DragDiv onCustopmDrag={this.dragCustomHandler} onCustomStopDrag={this.stopDragCustomHandler} onCustomStartDrag={this.startDragCustomHandler} references={references} />
 
     ]);
   }
@@ -24,18 +38,4 @@ export default class View extends Element {
   static defaultProperties = {
     className: "view"
   };
-}
-
-function dragCustomHandler(event, element) {
-  console.log("drag")
-}
-
-function stopDragCustomHandler(event, element, dropElement, aborted, done) {
-  console.log(`...stop drag ${aborted}`)
-
-  done();
-}
-
-function startDragCustomHandler(event, element) {
-  console.log("start drag...")
 }
